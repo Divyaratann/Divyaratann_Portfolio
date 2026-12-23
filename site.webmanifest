@@ -1,6 +1,6 @@
 {
   "name": "Divyaratann Srivastava Portfolio",
-  "short_name": "Divyaratann.ai",
+  "short_name": "Divyaratann",
   "icons": [
     {
       "src": "/favicon-192x192.png",
@@ -13,7 +13,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#08090d",
-  "background_color": "#08090d",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
   "display": "standalone"
 }

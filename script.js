@@ -69,11 +69,11 @@ function initParticlesCanvas() {
         particles.push({
             x: Math.random() * width,
             y: Math.random() * height,
-            radius: Math.random() * 2 + 1,
-            vx: (Math.random() - 0.5) * 0.5,
-            vy: (Math.random() - 0.5) * 0.5,
-            color: Math.random() > 0.5 ? 'rgba(99, 102, 241, ' : 'rgba(139, 92, 246, ',
-            alpha: Math.random() * 0.4 + 0.15
+            radius: Math.random() * 1.8 + 0.8,
+            vx: (Math.random() - 0.5) * 0.4,
+            vy: (Math.random() - 0.5) * 0.4,
+            color: Math.random() > 0.5 ? 'rgba(37, 99, 235, ' : 'rgba(14, 165, 233, ',
+            alpha: Math.random() * 0.22 + 0.08
         });
     }
 
@@ -91,8 +91,8 @@ function initParticlesCanvas() {
                     ctx.beginPath();
                     ctx.moveTo(particles[i].x, particles[i].y);
                     ctx.lineTo(particles[j].x, particles[j].y);
-                    ctx.strokeStyle = `rgba(99, 102, 241, ${0.12 * (1 - dist / 120)})`;
-                    ctx.lineWidth = 0.5;
+                    ctx.strokeStyle = `rgba(37, 99, 235, ${0.08 * (1 - dist / 120)})`;
+                    ctx.lineWidth = 0.6;
                     ctx.stroke();
                 }
             }
