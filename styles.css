@@ -24,6 +24,7 @@
     --text-dim: #64748b;
     
     --border-glass: rgba(255, 255, 255, 0.08);
+    --border-color: rgba(255, 255, 255, 0.08);
     --border-accent: rgba(99, 102, 241, 0.28);
     --border-hover: rgba(129, 140, 248, 0.5);
     
@@ -346,6 +347,7 @@ section {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 16px;
 }
 
 .nav-logo {
@@ -353,6 +355,7 @@ section {
     align-items: center;
     gap: 10px;
     text-decoration: none;
+    flex-shrink: 0;
 }
 
 .logo-icon {
@@ -375,17 +378,18 @@ section {
 .nav-menu {
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 20px;
 }
 
 .nav-link {
     text-decoration: none;
     color: var(--text-muted);
     font-weight: 500;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     display: flex;
     align-items: center;
     gap: 6px;
+    white-space: nowrap;
     transition: var(--transition);
     position: relative;
     padding: 6px 0;
@@ -429,6 +433,7 @@ section {
     display: flex;
     align-items: center;
     gap: 14px;
+    flex-shrink: 0;
 }
 
 .nav-resume-btn {
@@ -440,6 +445,7 @@ section {
     font-size: 0.85rem;
     font-weight: 600;
     text-decoration: none;
+    white-space: nowrap;
     transition: var(--transition);
     display: flex;
     align-items: center;
@@ -1280,6 +1286,17 @@ section {
     animation: telemetryBlink 1.5s infinite;
 }
 
+@keyframes telemetryBlink {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.35;
+        transform: scale(0.85);
+    }
+}
+
 .telemetry-meters-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -1792,6 +1809,27 @@ section {
     font-weight: 600;
 }
 
+.achievement-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--emerald);
+    font-weight: 600;
+    text-decoration: none;
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    transition: var(--transition);
+}
+
+.achievement-link:hover {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: var(--emerald);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
 /* ==========================================================================
    EDUCATION SECTION
    ========================================================================== */
@@ -2090,7 +2128,7 @@ section {
 .footer {
     background: #05080f;
     border-top: 1px solid var(--border-glass);
-    padding: 40px 0 20px;
+    padding: 44px 0 92px;
     position: relative;
     z-index: 2;
 }
@@ -2155,9 +2193,10 @@ section {
 .back-to-top {
     width: 40px;
     height: 40px;
+    flex-shrink: 0;
     border-radius: 50%;
-    background: var(--primary);
-    color: #0d0a07;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #ffffff;
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -2175,8 +2214,8 @@ section {
 /* Notification Toast */
 .notification-toast {
     position: fixed;
-    bottom: 30px;
-    right: 30px;
+    bottom: 86px;
+    right: 28px;
     background: var(--bg-card);
     border: 1px solid var(--border-accent);
     border-radius: var(--radius-md);
@@ -2199,6 +2238,20 @@ section {
 /* ==========================================================================
    RESPONSIVE MEDIA QUERIES
    ========================================================================== */
+@media (max-width: 1180px) {
+    .nav-menu {
+        gap: 14px;
+    }
+
+    .nav-link {
+        font-size: 0.84rem;
+    }
+
+    .nav-link i {
+        display: none;
+    }
+}
+
 @media (max-width: 1024px) {
     .skills-categories-grid,
     .achievements-grid,
@@ -2241,33 +2294,40 @@ section {
     }
 }
 
-@media (max-width: 768px) {
-    section {
-        padding: 70px 0;
-    }
-    
+@media (max-width: 900px) {
     .nav-menu {
         position: fixed;
-        top: 70px;
+        top: 72px;
         left: -100%;
         width: 100%;
-        height: calc(100vh - 70px);
-        background: rgba(10, 9, 8, 0.98);
+        height: calc(100vh - 72px);
+        background: rgba(8, 9, 13, 0.98);
         border-right: 1px solid var(--border-accent);
         backdrop-filter: blur(20px);
         flex-direction: column;
-        padding: 40px 24px;
-        gap: 20px;
+        padding: 32px 24px;
+        gap: 18px;
         transition: var(--transition);
         align-items: flex-start;
+        overflow-y: auto;
     }
-    
+
+    .nav-menu .nav-link i {
+        display: inline-block;
+    }
+
     .nav-menu.active {
         left: 0;
     }
-    
+
     .hamburger {
         display: flex;
+    }
+}
+
+@media (max-width: 768px) {
+    section {
+        padding: 70px 0;
     }
     
     .skills-categories-grid,
@@ -2536,12 +2596,26 @@ section {
 }
 
 @media (max-width: 480px) {
+    .footer {
+        padding: 36px 0 84px;
+    }
     .visitor-connect-floating {
-        bottom: 16px;
-        right: 16px;
+        bottom: 14px;
+        right: 14px;
+    }
+    .connect-toggle-btn {
+        padding: 9px 15px;
+        font-size: 0.8rem;
+    }
+    .notification-toast {
+        left: 14px;
+        right: 14px;
+        bottom: 72px;
+        padding: 12px 16px;
+        font-size: 0.85rem;
     }
     .connect-card {
-        right: -8px;
-        width: calc(100vw - 32px);
+        right: 0;
+        width: calc(100vw - 28px);
     }
 }

@@ -180,11 +180,11 @@ function initTypingEffect() {
     if (!typingElement) return;
 
     const roles = [
-        'AI & Machine Learning Engineer',
-        'Software QA & Automation Engineer',
-        'Full-Stack Software Developer',
-        'Generative AI & LLM Systems Engineer',
-        'SDET & Test Automation Specialist'
+        'AI Full Stack Developer',
+        'Generative AI & LLM Engineer',
+        'Machine Learning Engineer',
+        'Python & Deep Learning Developer',
+        'Agentic AI & RAG Developer'
     ];
 
     let roleIndex = 0;
@@ -507,14 +507,6 @@ function initVisitorConnectWidget() {
         });
     }
 
-    // Auto-prompt subtly after 12 seconds of viewing if user hasn't opened it yet
-    setTimeout(() => {
-        if (!sessionStorage.getItem('divy_connect_prompted') && !connectCard.classList.contains('active')) {
-            connectCard.classList.add('active');
-            sessionStorage.setItem('divy_connect_prompted', 'true');
-        }
-    }, 12000);
-
     // Form Submission Handling
     if (quickForm) {
         quickForm.addEventListener('submit', async (e) => {
@@ -559,14 +551,14 @@ function initVisitorConnectWidget() {
             if (statusMsg) {
                 statusMsg.className = 'connect-status-msg success';
                 statusMsg.innerHTML = `
-                    <div style="margin-bottom: 6px;"><strong>✅ Success!</strong> Profile package dispatched to <code>${email}</code>.</div>
-                    <a href="resume.pdf" download class="btn btn-sm btn-outline" style="font-size: 0.78rem; padding: 4px 10px; display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; text-decoration: none;">
-                        <i class="fas fa-download"></i> Direct Resume PDF Download
+                    <div style="margin-bottom: 6px;"><strong>✅ Request sent!</strong> Thank you — grab my verified resume PDF directly below:</div>
+                    <a href="RESUMEDivyaratann.pdf" target="_blank" download="Divyaratann_Srivastava_Resume.pdf" class="btn btn-sm btn-outline" style="font-size: 0.78rem; padding: 5px 12px; display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; text-decoration: none;">
+                        <i class="fas fa-download"></i> Download Resume PDF
                     </a>
                 `;
             }
 
-            showNotification(`🎉 Resume package dispatched to ${email}!`, 'success');
+            showNotification(`🎉 Request sent & resume ready for download!`, 'success');
             quickForm.reset();
 
             if (submitBtn) {
