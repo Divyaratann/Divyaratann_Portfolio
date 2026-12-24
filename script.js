@@ -547,14 +547,19 @@ function initVisitorConnectWidget() {
                 console.warn('Auto-notify emailjs error:', err);
             }
 
-            // Provide immediate positive feedback & direct resume download link
+            // Provide immediate positive feedback & direct resume view/download links
             if (statusMsg) {
                 statusMsg.className = 'connect-status-msg success';
                 statusMsg.innerHTML = `
-                    <div style="margin-bottom: 6px;"><strong>✅ Request sent!</strong> Thank you — grab my verified resume PDF directly below:</div>
-                    <a href="RESUMEDivyaratann.pdf" target="_blank" download="Divyaratann_Srivastava_Resume.pdf" class="btn btn-sm btn-outline" style="font-size: 0.78rem; padding: 5px 12px; display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; text-decoration: none;">
-                        <i class="fas fa-download"></i> Download Resume PDF
-                    </a>
+                    <div style="margin-bottom: 8px;"><strong>✅ Request sent!</strong> View or download my latest resume PDF below:</div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <a href="Divyaratann_Srivastava_Resume.pdf?v=20261224" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" style="font-size: 0.78rem; padding: 5px 12px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
+                            <i class="fas fa-eye"></i> View Resume
+                        </a>
+                        <a href="Divyaratann_Srivastava_Resume.pdf?v=20261224" download="Divyaratann_Srivastava_Resume.pdf" class="btn btn-sm btn-primary" style="font-size: 0.78rem; padding: 5px 12px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
+                            <i class="fas fa-download"></i> Download PDF
+                        </a>
+                    </div>
                 `;
             }
 
