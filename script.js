@@ -454,11 +454,69 @@ function showNotification(message, type = 'info') {
 }
 
 /* ==========================================================================
-   INTERACTIVE PROJECT CATEGORY FILTERS (CHECK POINT STYLE)
+   MORE PROJECTS ARCHIVE TOGGLE & CATEGORY FILTERS
    ========================================================================== */
 function initProjectFilters() {
-    const tabs = document.querySelectorAll('.tech-tab');
-    const cards = document.querySelectorAll('#projects-grid .project-card');
+    const toggleBtn = document.getElementById('view-more-projects-btn');
+    const toggleLabel = document.getElementById('view-more-projects-label');
+    const hideBtn = document.getElementById('hide-more-projects-btn');
+    const moreSection = document.getElementById('more-projects');
+    const tabs = document.querySelectorAll('#more-project-filter-tabs .tech-tab');
+    const cards = document.querySelectorAll('#more-projects-grid .project-card');
+
+    // Dynamically update total & category counts so newly added projects auto-register
+    const counts = { all: cards.length, ai: 0, web: 0, mini: 0 };
+    cards.forEach(card => {
+        const cat = card.getAttribute('data-category');
+        if (cat && Object.prototype.hasOwnProperty.call(counts, cat)) {
+            counts[cat] += 1;
+        }
+    });
+
+    Object.entries(counts).forEach(([key, count]) => {
+        const countEl = document.querySelector(`[data-filter-count="${key}"]`);
+        if (countEl) countEl.textContent = String(count);
+        const tabEl = document.querySelector(`#more-project-filter-tabs .tech-tab[data-filter="${key}"]`);
+        if (tabEl && key !== 'all') {
+            tabEl.hidden = count === 0;
+        }
+    });
+
+    function syncToggleButton(isExpanded) {
+        if (!toggleBtn || !toggleLabel) return;
+        toggleBtn.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+        toggleLabel.textContent = isExpanded
+            ? 'Hide More Projects'
+            : `View More Projects (${counts.all})`;
+    }
+
+    function setMoreProjectsOpen(open) {
+        if (!moreSection) return;
+        moreSection.hidden = !open;
+        syncToggleButton(open);
+
+        if (open) {
+            const top = moreSection.getBoundingClientRect().top + window.scrollY - 78;
+            window.scrollTo({ top, behavior: 'smooth' });
+        } else if (toggleBtn) {
+            const btnTop = toggleBtn.getBoundingClientRect().top + window.scrollY - 120;
+            window.scrollTo({ top: Math.max(0, btnTop), behavior: 'smooth' });
+        }
+    }
+
+    syncToggleButton(moreSection ? !moreSection.hidden : false);
+
+    if (toggleBtn && moreSection) {
+        toggleBtn.addEventListener('click', () => {
+            setMoreProjectsOpen(moreSection.hidden);
+        });
+    }
+
+    if (hideBtn && moreSection) {
+        hideBtn.addEventListener('click', () => {
+            setMoreProjectsOpen(false);
+        });
+    }
 
     if (!tabs.length || !cards.length) return;
 

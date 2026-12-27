@@ -1440,8 +1440,100 @@ section {
 
 .projects-grid {
     display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.more-projects-grid {
+    display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 30px;
+    gap: 28px;
+}
+
+.projects-featured-grid .project-content {
+    padding: 20px;
+}
+
+.projects-featured-grid .project-title {
+    font-size: 1.16rem;
+}
+
+.projects-featured-grid .project-links .btn {
+    flex: 1;
+    justify-content: center;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+}
+
+.projects-more-cta {
+    margin-top: 40px;
+    padding: 26px 30px;
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    box-shadow: var(--shadow-glass);
+}
+
+.projects-more-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+}
+
+.projects-more-info h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 4px;
+}
+
+.projects-more-info p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.projects-more-toggle {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.projects-more-toggle .toggle-arrow {
+    transition: transform 0.25s ease;
+}
+
+.projects-more-toggle[aria-expanded="true"] .toggle-arrow {
+    transform: rotate(180deg);
+}
+
+.more-projects {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    animation: fadeInCard 0.35s ease forwards;
+}
+
+.more-projects[hidden] {
+    display: none !important;
+}
+
+.more-projects-footer {
+    margin-top: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
 }
 
 .project-card {
@@ -2327,7 +2419,8 @@ section {
 @media (max-width: 1024px) {
     .skills-categories-grid,
     .achievements-grid,
-    .ai-cards-grid {
+    .ai-cards-grid,
+    .projects-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
@@ -2351,8 +2444,15 @@ section {
         display: none;
     }
 
-    .projects-grid {
+    .projects-grid,
+    .more-projects-grid {
         grid-template-columns: 1fr;
+    }
+
+    .projects-more-cta {
+        flex-direction: column;
+        text-align: center;
+        padding: 22px 20px;
     }
 
     .recruiter-banner {
@@ -2408,6 +2508,9 @@ section {
 
     .skills-categories-grid,
     .achievements-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
     .about-highlights-grid,
     .ai-cards-grid {
         grid-template-columns: 1fr;

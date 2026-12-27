@@ -425,7 +425,7 @@
     </style>
 
     <!-- Main CSS with Cache Buster -->
-    <link rel="stylesheet" href="styles.css?v=20261227_v3">
+    <link rel="stylesheet" href="styles.css?v=20261227_v4">
 
     <!-- Schema.org JSON-LD Structured Data for Google Rich Snippets & Recruiter Search -->
     <script type="application/ld+json">
@@ -1028,23 +1028,16 @@
             </div>
         </section>
 
-        <!-- Projects Section -->
+        <!-- Projects Section (Top 3 Featured Showcase) -->
         <section id="projects" class="projects">
             <div class="container">
                 <div class="section-header">
                     <span class="section-subtitle">Featured Portfolio Work</span>
-                    <h2 class="section-title">Innovative <span class="highlight">Projects</span></h2>
+                    <h2 class="section-title">Featured <span class="highlight">Projects</span></h2>
                     <div class="section-line"></div>
                 </div>
 
-                <!-- Project Filter Tabs -->
-                <div class="tech-filter-tabs" id="project-filter-tabs">
-                    <button class="tech-tab active" data-filter="all"><i class="fas fa-layer-group"></i> ALL_PROJECTS [5]</button>
-                    <button class="tech-tab" data-filter="ai"><i class="fas fa-robot"></i> AI_&_ML_SYSTEMS [3]</button>
-                    <button class="tech-tab" data-filter="web"><i class="fas fa-code"></i> FULLSTACK_&_WEB [2]</button>
-                </div>
-
-                <div class="projects-grid" id="projects-grid">
+                <div class="projects-grid projects-featured-grid" id="projects-grid">
                     <!-- Featured Project 1: Blood Cancer Detection -->
                     <div class="project-card tilt-card" data-category="ai">
                         <div class="project-badge"><i class="fas fa-star"></i> Featured Deep Learning</div>
@@ -1129,7 +1122,7 @@
                         </div>
                     </div>
 
-                    <!-- Project 3: NEXA-AI Assistant (Agentic AI Project) -->
+                    <!-- Featured Project 3: NEXA-AI Assistant (Agentic AI Project) -->
                     <div class="project-card tilt-card" data-category="ai">
                         <div class="project-badge"><i class="fas fa-robot"></i> Agentic AI Platform</div>
                         <div class="project-image-wrapper">
@@ -1170,8 +1163,43 @@
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Project 4: Patient Performance Prediction -->
+                <!-- View More Projects Trigger Bar -->
+                <div class="projects-more-cta">
+                    <div class="projects-more-info">
+                        <span class="projects-more-badge"><i class="fas fa-cubes"></i> Additional &amp; Mini Projects</span>
+                        <h3>Explore More Small &amp; Full-Scale Projects</h3>
+                        <p>Click below to open the dedicated archive containing additional Machine Learning builds, web apps, and mini projects.</p>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-glow projects-more-toggle" id="view-more-projects-btn" aria-expanded="false" aria-controls="more-projects">
+                        <i class="fas fa-folder-open"></i>
+                        <span id="view-more-projects-label">View More Projects (2)</span>
+                        <i class="fas fa-chevron-down toggle-arrow"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dedicated More & Mini Projects Section (Expanded via View More Projects) -->
+        <section id="more-projects" class="more-projects" hidden>
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Complete Project Archive</span>
+                    <h2 class="section-title">More &amp; Mini <span class="highlight">Projects</span></h2>
+                    <div class="section-line"></div>
+                </div>
+
+                <!-- Category Filter Tabs for Archive Projects (Counts Auto-Calculated via JS) -->
+                <div class="tech-filter-tabs" id="more-project-filter-tabs">
+                    <button class="tech-tab active" data-filter="all"><i class="fas fa-layer-group"></i> ALL_ARCHIVE [<span data-filter-count="all">2</span>]</button>
+                    <button class="tech-tab" data-filter="ai"><i class="fas fa-robot"></i> AI_&_ML [<span data-filter-count="ai">1</span>]</button>
+                    <button class="tech-tab" data-filter="web"><i class="fas fa-code"></i> FULLSTACK_&_WEB [<span data-filter-count="web">1</span>]</button>
+                    <button class="tech-tab" data-filter="mini" hidden><i class="fas fa-bolt"></i> MINI_PROJECTS [<span data-filter-count="mini">0</span>]</button>
+                </div>
+
+                <div class="more-projects-grid" id="more-projects-grid">
+                    <!-- Archive Project 1: Patient Performance Prediction -->
                     <div class="project-card tilt-card" data-category="ai">
                         <div class="project-badge"><i class="fas fa-brain"></i> ML Project</div>
                         <div class="project-image-wrapper">
@@ -1213,7 +1241,7 @@
                         </div>
                     </div>
 
-                    <!-- Project 5: Personal Portfolio Website -->
+                    <!-- Archive Project 2: Personal Portfolio Website -->
                     <div class="project-card tilt-card" data-category="web">
                         <div class="project-badge"><i class="fas fa-laptop-code"></i> Full Stack UI</div>
                         <div class="project-image-wrapper">
@@ -1222,12 +1250,12 @@
                         <div class="project-content">
                             <h3 class="project-title">AI Portfolio Website</h3>
                             <p class="problem-statement">
-                                <strong><i class="fas fa-exclamation-triangle"></i> Problem Solved:</strong> High-performance recruiter platform showcasing AI/ML projects, skills, certifications, and academic background with glassmorphism UI.
+                                <strong><i class="fas fa-exclamation-triangle"></i> Problem Solved:</strong> High-performance recruiter platform showcasing AI/ML projects, skills, certifications, and academic background with modern UI.
                             </p>
 
                             <ul class="project-features">
-                                <li><i class="fas fa-check"></i> Glassmorphism styling &amp; interactive particle backdrop.</li>
-                                <li><i class="fas fa-check"></i> Active scroll spy, typing effect &amp; contact validation.</li>
+                                <li><i class="fas fa-check"></i> Interactive resume PDF viewer, particle backdrop &amp; responsive layout.</li>
+                                <li><i class="fas fa-check"></i> Active scroll spy, typing effect &amp; EmailJS contact integration.</li>
                             </ul>
 
                             <div class="project-stats">
@@ -1251,6 +1279,17 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- ADD MORE SMALL OR LARGE PROJECTS HERE: Use data-category="ai", "web", or "mini" and counts update automatically -->
+                </div>
+
+                <div class="more-projects-footer">
+                    <button type="button" class="btn btn-secondary" id="hide-more-projects-btn">
+                        <i class="fas fa-chevron-up"></i> Show Less Projects
+                    </button>
+                    <a href="https://github.com/Divyaratann?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                        <i class="fab fa-github"></i> Explore All GitHub Repos
+                    </a>
                 </div>
             </div>
         </section>
@@ -1752,6 +1791,6 @@
     </div>
 
     <!-- Main JavaScript with Cache Buster -->
-    <script src="script.js?v=20261227_v2"></script>
+    <script src="script.js?v=20261227_v4"></script>
 </body>
 </html>
