@@ -383,15 +383,23 @@
         .profile-name { font-size: 1.32rem; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
         .profile-title { font-size: 0.88rem; color: #2563eb; font-weight: 600; margin-bottom: 6px; }
         .profile-university { font-size: 0.82rem; color: #475569; margin-bottom: 18px; }
-        .profile-tags { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+        .profile-tags {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            max-width: 296px;
+            margin: 0 auto;
+        }
         .profile-tag {
-            padding: 5px 12px;
+            padding: 6px 10px;
             background: #eff6ff;
             border: 1px solid #dbeafe;
             border-radius: 9999px;
             font-size: 0.75rem;
             color: #1d4ed8;
             font-weight: 600;
+            text-align: center;
+            white-space: nowrap;
         }
         .stats-counter-grid {
             display: grid;
@@ -417,7 +425,7 @@
     </style>
 
     <!-- Main CSS with Cache Buster -->
-    <link rel="stylesheet" href="styles.css?v=20261227_v2">
+    <link rel="stylesheet" href="styles.css?v=20261227_v3">
 
     <!-- Schema.org JSON-LD Structured Data for Google Rich Snippets & Recruiter Search -->
     <script type="application/ld+json">
@@ -624,8 +632,8 @@
                         
                         <div class="profile-tags">
                             <span class="profile-tag">Full-Stack</span>
-                            <span class="profile-tag">GenAI / ML</span>
-                            <span class="profile-tag">Deep Learning</span>
+                            <span class="profile-tag">Generative AI</span>
+                            <span class="profile-tag">Machine Learning</span>
                             <span class="profile-tag">Python</span>
                         </div>
                     </div>
