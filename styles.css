@@ -1072,6 +1072,12 @@ section {
     color: var(--primary);
 }
 
+.about-action-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
 /* ==========================================================================
    AI CAPABILITIES SECTION
    ========================================================================== */
@@ -2678,5 +2684,208 @@ section {
     .connect-card {
         right: 0;
         width: calc(100vw - 28px);
+    }
+}
+
+/* Quick Actions Row inside Floating Connect Card */
+.connect-quick-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.connect-quick-actions .btn {
+    flex: 1;
+    justify-content: center;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   IN-PAGE RESUME PDF VIEWER MODAL
+   ========================================================================== */
+.resume-modal[hidden] {
+    display: none !important;
+}
+
+.resume-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.resume-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.68);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.resume-modal-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 980px;
+    height: min(90vh, 880px);
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 18px;
+    box-shadow: 0 28px 70px rgba(15, 23, 42, 0.3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: connectCardAppear 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.resume-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 20px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.resume-modal-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.resume-modal-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+}
+
+.resume-modal-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0;
+    line-height: 1.25;
+}
+
+.resume-modal-subtitle {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.resume-modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.resume-modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.resume-modal-close:hover {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #dc2626;
+}
+
+.resume-modal-body {
+    flex: 1;
+    background: #e2e8f0;
+    position: relative;
+    min-height: 0;
+}
+
+.resume-viewer-frame {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+    background: #f8fafc;
+}
+
+.resume-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 20px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.resume-modal-footer i {
+    color: var(--primary);
+    margin-right: 4px;
+}
+
+.resume-modal-footer-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.resume-modal-footer-links a {
+    color: var(--primary-dark);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.resume-modal-footer-links a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+    .resume-modal {
+        padding: 10px;
+    }
+    .resume-modal-dialog {
+        height: 92vh;
+        border-radius: 14px;
+    }
+    .resume-modal-header {
+        padding: 12px 14px;
+    }
+    .resume-modal-subtitle {
+        display: none;
+    }
+    .resume-modal-actions .resume-modal-btn {
+        width: auto;
+        padding: 7px 11px;
+        font-size: 0.78rem;
+    }
+    .resume-modal-actions .resume-modal-btn span {
+        display: none;
+    }
+    .connect-quick-actions .btn {
+        width: auto;
     }
 }

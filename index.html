@@ -417,7 +417,7 @@
     </style>
 
     <!-- Main CSS with Cache Buster -->
-    <link rel="stylesheet" href="styles.css?v=20261224_light">
+    <link rel="stylesheet" href="styles.css?v=20261227_v2">
 
     <!-- Schema.org JSON-LD Structured Data for Google Rich Snippets & Recruiter Search -->
     <script type="application/ld+json">
@@ -532,7 +532,7 @@
             </div>
 
             <div class="nav-actions">
-                <a href="Divyaratann_Srivastava_Resume.pdf?v=20261227" target="_blank" rel="noopener noreferrer" class="nav-resume-btn">
+                <a href="Divyaratann_Srivastava_Resume.pdf?v=20261227_v2" target="_blank" rel="noopener noreferrer" class="nav-resume-btn" data-resume-view title="View Resume PDF">
                     <i class="fas fa-file-pdf"></i> Resume
                 </a>
                 <div class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
@@ -576,7 +576,10 @@
                         <a href="#projects" class="btn btn-primary btn-glow">
                             <i class="fas fa-rocket"></i> View Projects
                         </a>
-                        <a href="Divyaratann_Srivastava_Resume.pdf?v=20261227" download="Divyaratann_Srivastava_Resume.pdf" class="btn btn-secondary">
+                        <a href="Divyaratann_Srivastava_Resume.pdf?v=20261227_v2" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-resume-view>
+                            <i class="fas fa-eye"></i> View Resume
+                        </a>
+                        <a href="Divyaratann_Srivastava_Resume.pdf?v=20261227_v2" download="Divyaratann_Srivastava_Resume.pdf" class="btn btn-outline">
                             <i class="fas fa-download"></i> Download Resume
                         </a>
                     </div>
@@ -599,6 +602,9 @@
                         </a>
                         <a href="mailto:divyaratann2703@gmail.com" class="social-icon" title="Email Direct">
                             <i class="fas fa-envelope"></i>
+                        </a>
+                        <a href="Divyaratann_Srivastava_Resume.pdf?v=20261227_v2" target="_blank" rel="noopener noreferrer" class="social-icon" data-resume-view title="View Resume PDF" aria-label="View Resume PDF">
+                            <i class="fas fa-file-pdf"></i>
                         </a>
                     </div>
                 </div>
@@ -745,6 +751,9 @@
                             <div class="about-action-btn">
                                 <a href="#contact" class="btn btn-primary w-100">
                                     <i class="fas fa-paper-plane"></i> Contact Me Directly
+                                </a>
+                                <a href="Divyaratann_Srivastava_Resume.pdf?v=20261227_v2" target="_blank" rel="noopener noreferrer" class="btn btn-secondary w-100" data-resume-view>
+                                    <i class="fas fa-eye"></i> View Resume PDF
                                 </a>
                             </div>
                         </div>
@@ -1566,8 +1575,11 @@
                                 <a href="https://www.linkedin.com/in/divyaratann-srivastava-08a8a52a3/" target="_blank" class="contact-social-btn">
                                     <i class="fab fa-linkedin"></i> LinkedIn
                                 </a>
-                                <a href="Divyaratann_Srivastava_Resume.pdf?v=20261227" target="_blank" rel="noopener noreferrer" class="contact-social-btn accent">
-                                    <i class="fas fa-file-pdf"></i> View Resume
+                                <a href="Divyaratann_Srivastava_Resume.pdf?v=20261227_v2" target="_blank" rel="noopener noreferrer" class="contact-social-btn accent" data-resume-view>
+                                    <i class="fas fa-eye"></i> View Resume
+                                </a>
+                                <a href="Divyaratann_Srivastava_Resume.pdf?v=20261227_v2" download="Divyaratann_Srivastava_Resume.pdf" class="contact-social-btn">
+                                    <i class="fas fa-download"></i> Download Resume
                                 </a>
                             </div>
                         </div>
@@ -1634,6 +1646,9 @@
                     <a href="mailto:divyaratann2703@gmail.com" class="footer-social-link" title="Email">
                         <i class="fas fa-envelope"></i>
                     </a>
+                    <a href="Divyaratann_Srivastava_Resume.pdf?v=20261227_v2" target="_blank" rel="noopener noreferrer" class="footer-social-link" data-resume-view title="View Resume PDF" aria-label="View Resume PDF">
+                        <i class="fas fa-file-pdf"></i>
+                    </a>
                 </div>
             </div>
 
@@ -1661,7 +1676,15 @@
                 <button class="connect-close-btn" id="connect-close-btn" aria-label="Close widget">&times;</button>
             </div>
             <div class="connect-card-body">
-                <p class="connect-desc">Leave your email &amp; role to connect directly and get immediate access to my verified Resume PDF.</p>
+                <p class="connect-desc">View or download my verified Resume PDF right away, or leave your details to connect directly.</p>
+                <div class="connect-quick-actions">
+                    <a href="Divyaratann_Srivastava_Resume.pdf?v=20261227_v2" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" data-resume-view>
+                        <i class="fas fa-eye"></i> View Resume
+                    </a>
+                    <a href="Divyaratann_Srivastava_Resume.pdf?v=20261227_v2" download="Divyaratann_Srivastava_Resume.pdf" class="btn btn-sm btn-primary">
+                        <i class="fas fa-download"></i> Download PDF
+                    </a>
+                </div>
                 <form id="visitor-quick-form" class="connect-form">
                     <div class="connect-input-group">
                         <i class="fas fa-envelope"></i>
@@ -1684,7 +1707,45 @@
         </div>
     </div>
 
+    <!-- In-Page Resume PDF Viewer Modal -->
+    <div class="resume-modal" id="resume-viewer-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" hidden>
+        <div class="resume-modal-backdrop" data-resume-close></div>
+        <div class="resume-modal-dialog">
+            <div class="resume-modal-header">
+                <div class="resume-modal-title-wrap">
+                    <span class="resume-modal-icon"><i class="fas fa-file-pdf"></i></span>
+                    <div>
+                        <h3 id="resume-modal-title" class="resume-modal-title">Divyaratann Srivastava — Resume</h3>
+                        <span class="resume-modal-subtitle">Verified Latest PDF</span>
+                    </div>
+                </div>
+                <div class="resume-modal-actions">
+                    <a href="Divyaratann_Srivastava_Resume.pdf?v=20261227_v2" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline resume-modal-btn">
+                        <i class="fas fa-external-link-alt"></i> <span>Open in Tab</span>
+                    </a>
+                    <a href="Divyaratann_Srivastava_Resume.pdf?v=20261227_v2" download="Divyaratann_Srivastava_Resume.pdf" class="btn btn-sm btn-primary resume-modal-btn">
+                        <i class="fas fa-download"></i> <span>Download PDF</span>
+                    </a>
+                    <button type="button" class="resume-modal-close" id="resume-modal-close" data-resume-close aria-label="Close resume viewer">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="resume-modal-body">
+                <iframe id="resume-viewer-frame" class="resume-viewer-frame" title="Divyaratann Srivastava Resume PDF" data-src="Divyaratann_Srivastava_Resume.pdf?v=20261227_v2#toolbar=1&navpanes=0&view=FitH"></iframe>
+            </div>
+            <div class="resume-modal-footer">
+                <span><i class="fas fa-info-circle"></i> Preview not loading on your browser?</span>
+                <div class="resume-modal-footer-links">
+                    <a href="Divyaratann_Srivastava_Resume.pdf?v=20261227_v2" target="_blank" rel="noopener noreferrer">Open PDF Directly</a>
+                    <span>&bull;</span>
+                    <a href="Divyaratann_Srivastava_Resume.pdf?v=20261227_v2" download="Divyaratann_Srivastava_Resume.pdf">Download File</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Main JavaScript with Cache Buster -->
-    <script src="script.js?v=20261227"></script>
+    <script src="script.js?v=20261227_v2"></script>
 </body>
 </html>

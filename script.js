@@ -44,6 +44,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 12. Floating Instant Resume & Visitor Connect Widget
     initVisitorConnectWidget();
+
+    // 13. In-Page Interactive Resume PDF Viewer Modal
+    initResumeViewer();
 });
 
 /* ==========================================================================
@@ -553,10 +556,10 @@ function initVisitorConnectWidget() {
                 statusMsg.innerHTML = `
                     <div style="margin-bottom: 8px;"><strong>✅ Request sent!</strong> View or download my latest resume PDF below:</div>
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                        <a href="Divyaratann_Srivastava_Resume.pdf?v=20261227" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" style="font-size: 0.78rem; padding: 5px 12px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
+                        <a href="Divyaratann_Srivastava_Resume.pdf?v=20261227_v2" target="_blank" rel="noopener noreferrer" data-resume-view class="btn btn-sm btn-outline" style="font-size: 0.78rem; padding: 5px 12px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
                             <i class="fas fa-eye"></i> View Resume
                         </a>
-                        <a href="Divyaratann_Srivastava_Resume.pdf?v=20261227" download="Divyaratann_Srivastava_Resume.pdf" class="btn btn-sm btn-primary" style="font-size: 0.78rem; padding: 5px 12px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
+                        <a href="Divyaratann_Srivastava_Resume.pdf?v=20261227_v2" download="Divyaratann_Srivastava_Resume.pdf" class="btn btn-sm btn-primary" style="font-size: 0.78rem; padding: 5px 12px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
                             <i class="fas fa-download"></i> Download PDF
                         </a>
                     </div>
@@ -582,4 +585,66 @@ function initVisitorConnectWidget() {
             }, 6000);
         });
     }
+}
+
+/* ==========================================================================
+   IN-PAGE INTERACTIVE RESUME VIEWER MODAL
+   ========================================================================== */
+function initResumeViewer() {
+    const modal = document.getElementById('resume-viewer-modal');
+    const frame = document.getElementById('resume-viewer-frame');
+    const closeBtn = document.getElementById('resume-modal-close');
+    if (!modal || !frame) return;
+
+    function openResumeModal() {
+        const targetSrc = frame.getAttribute('data-src');
+        if (targetSrc && !frame.getAttribute('src')) {
+            frame.setAttribute('src', targetSrc);
+        }
+
+        // Close mobile menu or floating widget drawer if open
+        const navMenu = document.getElementById('nav-menu');
+        const hamburger = document.getElementById('hamburger');
+        if (navMenu && navMenu.classList.contains('active')) {
+            navMenu.classList.remove('active');
+            if (hamburger) hamburger.classList.remove('active');
+        }
+        const connectCard = document.getElementById('connect-card');
+        if (connectCard && connectCard.classList.contains('active')) {
+            connectCard.classList.remove('active');
+        }
+
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if (closeBtn) closeBtn.focus();
+    }
+
+    function closeResumeModal() {
+        if (modal.hidden) return;
+        modal.hidden = true;
+        document.body.style.overflow = '';
+    }
+
+    // Delegated click handler supports both static buttons and dynamically rendered links
+    document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-resume-view]');
+        if (trigger) {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                return;
+            }
+            e.preventDefault();
+            openResumeModal();
+            return;
+        }
+
+        if (e.target.closest('[data-resume-close]')) {
+            closeResumeModal();
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.hidden) {
+            closeResumeModal();
+        }
+    });
 }
