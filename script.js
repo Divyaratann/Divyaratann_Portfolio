@@ -366,7 +366,7 @@ function initContactForm() {
             from_email: document.getElementById('email').value.trim(),
             subject: document.getElementById('subject').value.trim(),
             message: document.getElementById('message').value.trim(),
-            to_email: 'divyaratann2703@gmail.com'
+            to_email: 'divyratan2703@gmail.com'
         };
 
         try {
@@ -388,7 +388,7 @@ function initContactForm() {
             // Fallback Mailto
             const mailtoSubject = encodeURIComponent(formData.subject);
             const mailtoBody = encodeURIComponent(`Name: ${formData.from_name}\nEmail: ${formData.from_email}\n\nMessage:\n${formData.message}`);
-            window.location.href = `mailto:divyaratann2703@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+            window.location.href = `mailto:divyratan2703@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
             showNotification('📧 Opening default email client...', 'info');
         } finally {
             submitBtn.innerHTML = originalBtnHtml;
@@ -592,7 +592,7 @@ function initVisitorConnectWidget() {
                 from_email: email,
                 subject: `🚀 [Live Portfolio Lead] Visitor Request from ${email}`,
                 message: `A new visitor viewed your portfolio and requested your verified resume & GitHub repos!\n\nEmail: ${email}\nOrganization: ${org}\nTimestamp: ${new Date().toLocaleString()}\nPage: ${window.location.href}`,
-                to_email: 'divyaratann2703@gmail.com'
+                to_email: 'divyratan2703@gmail.com'
             };
 
             try {
