@@ -553,10 +553,10 @@ function initVisitorConnectWidget() {
                 statusMsg.innerHTML = `
                     <div style="margin-bottom: 8px;"><strong>✅ Request sent!</strong> View or download my latest resume PDF below:</div>
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                        <a href="Divyaratann_Srivastava_Resume.pdf?v=20261224" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" style="font-size: 0.78rem; padding: 5px 12px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
+                        <a href="Divyaratann_Srivastava_Resume.pdf?v=20261227" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" style="font-size: 0.78rem; padding: 5px 12px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
                             <i class="fas fa-eye"></i> View Resume
                         </a>
-                        <a href="Divyaratann_Srivastava_Resume.pdf?v=20261224" download="Divyaratann_Srivastava_Resume.pdf" class="btn btn-sm btn-primary" style="font-size: 0.78rem; padding: 5px 12px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
+                        <a href="Divyaratann_Srivastava_Resume.pdf?v=20261227" download="Divyaratann_Srivastava_Resume.pdf" class="btn btn-sm btn-primary" style="font-size: 0.78rem; padding: 5px 12px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
                             <i class="fas fa-download"></i> Download PDF
                         </a>
                     </div>
